@@ -166,7 +166,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .seg.light{background:var(--paper)}
 .seg.light button{color:var(--muted)}
 .seg.light button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:grid;grid-template-columns:1fr;gap:10px}
 .actions .btn{width:100%}
 .ai-btn{background:linear-gradient(var(--peri),var(--peri));border-color:var(--peri);color:var(--navy)}
 .status{font-size:13px;color:var(--muted);min-height:1.2em}
@@ -437,12 +437,9 @@ footer img{height:18px;width:auto}
         </div>
 
         <div class="actions">
-          <button type="button" class="btn ai-btn" id="aiBtn" hidden>Sugerir con IA</button>
-          <button type="button" class="btn" id="saveBtn" hidden>Guardar imagen</button>
           <button type="button" class="btn ghost" id="resetBtn">Volver al ejemplo</button>
         </div>
         <p class="status" id="status" role="status"></p>
-        <p class="ai-note" id="aiNote" hidden>La IA mira tu logo y propone color de tela, color de texto y una frase. Después podés ajustar todo a mano.</p>
       </form>
     </div>
   </div>
@@ -1010,59 +1007,6 @@ if(simSec.requestFullscreen){$('fsBtn').hidden=false;$('fsBtn').addEventListener
 async function fontsReady(){
   try{await Promise.all(['40px Righteous','800 40px Figtree','italic 700 40px "Playfair Display"','40px Pacifico','500 13px "IBM Plex Mono"','600 30px Figtree'].map(f=>document.fonts.load(f)))}catch(_){}
 }
-
-/* capabilities: save image + AI suggestion (hidden when unavailable) */
-(async()=>{
-  if(!window.claude?.use)return;
-  const [downloads,sample]=await Promise.all([claude.use('downloads').catch(()=>null),claude.use('sample').catch(()=>null)]);
-  if(downloads){
-    const b=$('saveBtn');b.hidden=false;
-    b.addEventListener('click',async()=>{
-      b.disabled=true;
-      try{
-        const cv=S.view==='photo'?afterCanvas:flatCanvas;
-        const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-        const name=(S.text||'aeroblock').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'aeroblock';
-        await downloads.save({filename:`aeroblock-${name}.png`,data:blob});
-        setStatus('Imagen guardada.');
-      }catch(e){if(e?.code==='declined')setStatus('');else if(e?.code==='rate_limited')setStatus('Esperá un momento y probá de nuevo.');else{setStatus('No se pudo guardar desde esta vista.',true);if(e?.code==='unavailable'||e?.code==='not_granted')b.hidden=true}}
-      finally{b.disabled=false}
-    });
-  }
-  if(sample){
-    let lim=null;try{lim=await sample.limits()}catch(_){}
-    const b=$('aiBtn');b.hidden=false;$('aiNote').hidden=false;
-    b.addEventListener('click',async()=>{
-      b.disabled=true;const old=b.textContent;b.textContent='Pensando…';setStatus('La IA está mirando tu logo…');
-      try{
-        const opts={modelTier:'quick'};
-        let blob=null;
-        if(lim?.images&&logoSrc){blob=await new Promise(r=>logoSrc.toBlob(r,'image/png'));opts.images=[blob]}
-        const prompt=`Sos diseñador gráfico. Vamos a imprimir ${opts.images?'el logo de la imagen adjunta':'un logo'} en un paraviento de playa de tela llamado Aeroblock, para una empresa en la costa de Uruguay (hotel, parador, apartamentos o tienda de playa). El logo va arriba y una frase corta abajo.
-${S.text?`Texto actual: "${S.text}".`:''}
-Respondé SOLO con JSON, sin nada más, con esta forma:
-{"fabric":"#RRGGBB","textColor":"#RRGGBB","text":"...","font":"display|sans|serif|script","why":"..."}
-- fabric: color liso de la tela que combine con el logo y lo haga bien legible.
-- textColor: color del texto con buen contraste sobre fabric.
-- text: frase en español rioplatense, máximo 34 caracteres, sobre disfrutar la playa sin viento. Si se lee el nombre de la marca en el logo, podés usarlo.
-- font: el estilo de letra que mejor acompaña al logo.
-- why: una oración corta explicando la elección.`;
-        const r=await sample.json(prompt,opts);
-        const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
-        if(hex(r.fabric)){S.fabric=r.fabric;S.fmode='solid'}
-        if(hex(r.textColor))S.txtColor=r.textColor;
-        if(typeof r.text==='string'&&r.text.trim())S.text=r.text.trim().slice(0,60);
-        if(['display','sans','serif','script'].includes(r.font))S.font=r.font;
-        syncControls();await fontsReady();render();
-        setStatus(r.why?('Sugerencia: '+r.why):'Listo. Ajustá lo que quieras.');
-      }catch(e){
-        const m={not_granted:'La IA no está habilitada en esta vista.',rate_limited:'Demasiados pedidos seguidos. Esperá un momento.',images_unavailable:'No se pudo enviar el logo a la IA desde esta vista.'};
-        setStatus(m[e?.code]||'La IA no pudo responder. Probá de nuevo o ajustá a mano.',true);
-        if(e?.code==='not_granted'){b.hidden=true;$('aiNote').hidden=true}
-      }finally{b.disabled=false;b.textContent=old}
-    });
-  }
-})();
 
 /* boot */
 (async()=>{
