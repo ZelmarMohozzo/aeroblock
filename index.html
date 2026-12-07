@@ -42,6 +42,8 @@
   --on-navy-muted:#AEB6DA;
   --wood:#D7B98A;
   --danger:#B23A2E;
+  --gold:#E6C88F;       /* arena dorada, marquesina */
+  --gold-soft:#F1E2BF;
   --wa:#25D366;         /* verde WhatsApp */
   --wa-deep:#128C4A;
   --wa-ink:#052E1A;
@@ -89,6 +91,8 @@ p{margin:0}
 .wa-float .tip small{display:block;font:500 11px/1.3 var(--f-mono);color:var(--muted);letter-spacing:.04em}
 .wa-float:hover .bubble{transform:scale(1.07)}
 .wa-float:focus-visible{outline:none}.wa-float:focus-visible .bubble{outline:3px solid var(--navy);outline-offset:3px}
+.wa-float.quiet .tip{opacity:0;transform:translateX(8px);pointer-events:none}
+.wa-float .tip{transition:opacity .25s,transform .25s}
 @keyframes waPulse{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.wa-float .bubble::before{animation:none;opacity:0}}
 @media (max-width:640px){.wa-float .tip{display:none}.wa-float .bubble{width:58px;height:58px}}
@@ -97,43 +101,125 @@ p{margin:0}
 .wa-band small{display:block;font:500 13px/1.4 var(--f-body);color:var(--on-navy-muted);margin-top:6px}
 .wa-num{font:400 30px/1 var(--f-display);color:var(--navy);letter-spacing:.02em;user-select:all;font-variant-numeric:tabular-nums}
 .top .btn.wa{padding:10px 14px;font-size:14px}
-@media (max-width:420px){.top .btn.wa .wa-label{display:none}}
 
 /* Splash */
-.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;animation:splashOut .6s ease 1.7s forwards;cursor:pointer}
-.splash img{width:min(72vw,560px);animation:logoIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;animation:splashOut .45s ease .9s forwards;cursor:pointer}
+.splash img{width:min(72vw,560px);animation:logoIn .7s cubic-bezier(.2,.8,.2,1) both}
 .splash p{position:absolute;bottom:calc(10vh + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-navy-muted);animation:logoIn 1s ease .4s both}
 @keyframes logoIn{from{opacity:0;transform:translateY(14px) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 .splash.gone{display:none}
 @media (prefers-reduced-motion:reduce){.splash{animation-delay:.6s}.splash img,.splash p{animation:none}}
 
+/* Marquesina */
+.marquee{background:var(--navy);color:var(--gold);overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.06)}
+.marquee-track{display:inline-flex;gap:0;padding-block:10px;animation:marquee 38s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:14px;padding-inline:14px;font:600 14px/1 var(--f-body);letter-spacing:.01em}
+.marquee span::after{content:"";width:22px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='8' viewBox='0 0 22 8'%3E%3Cpath d='M1 4c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1.5' fill='none' stroke='%238C9DDA' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
 /* Header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
-.top .brand img{height:22px;width:auto}
-.top nav{display:flex;gap:22px;margin-left:auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding-block:12px}
+.top .brand{justify-self:center;display:block}
+.top .brand img{height:26px;width:auto}
+.top nav{display:flex;gap:6px 18px;justify-self:start;flex-wrap:wrap}
 .top nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 .top nav a:hover{color:var(--peri-ink)}
-@media (max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
+.top .right{justify-self:end;display:flex;align-items:center;gap:8px}
+.menu{position:relative;justify-self:start;display:none}
+.menu summary{list-style:none;cursor:pointer;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--navy)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.menu svg{width:24px;height:24px}
+.menu .panel-nav{position:absolute;top:calc(100% + 10px);left:0;min-width:230px;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(24,33,74,.18);padding:8px;display:grid}
+.menu .panel-nav a{padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.menu .panel-nav a:hover{background:var(--paper)}
+@media (max-width:1100px){.top nav{display:none}.menu{display:block}}
+@media (max-width:900px){.top nav{display:none}.menu{display:block}.top .btn.wa .wa-label{display:none}.top .btn.wa{width:42px;height:42px;padding:0;border-radius:50%}}
 
-/* Hero */
-.hero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero-copy{display:grid;gap:22px;min-width:0}
-.hero h1{font-size:clamp(56px,8.6vw,124px);color:var(--navy);letter-spacing:-.01em;line-height:.9}
-.hero .sub{font-family:var(--f-display);font-size:clamp(26px,3.4vw,42px);color:var(--peri-ink);line-height:1.05;margin-top:-6px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:4px 0 0;list-style:none}
-.facts li{font:500 13px/1 var(--f-mono);padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white)}
-.hero-media{position:relative;min-width:0}
-.hero-frame{border-radius:28px;overflow:hidden;padding:14px}
-.hero-frame img{border-radius:18px;aspect-ratio:1/1;object-fit:cover;object-position:50% 64%;width:100%;height:auto}
-.price-tag{position:absolute;left:-10px;bottom:28px;background:var(--navy);color:var(--white);padding:14px 18px;border-radius:16px;box-shadow:0 14px 30px rgba(24,33,74,.25);display:grid;gap:2px}
-.price-tag small{font:500 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy-muted)}
-.price-tag b{font:400 28px/1 var(--f-display)}
-.cap{font:500 12px/1.4 var(--f-mono);color:var(--muted);margin-top:10px;letter-spacing:.04em}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.price-tag{left:10px}}
+/* Producto (primera vista) */
+.product{padding-block:clamp(0px,2.4vw,32px) clamp(40px,6vw,72px);background:var(--white)}
+.product .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media (max-width:900px){.product .wrap{grid-template-columns:1fr;padding-inline:0}.p-info{padding-inline:var(--gut)}}
+.gallery{position:relative;min-width:0}
+@media (min-width:901px){.gallery{position:sticky;top:84px}}
+.g-main{position:relative;border-radius:22px;overflow:hidden;background:var(--navy);container-type:inline-size}
+@media (max-width:900px){.g-main{border-radius:0}}
+.g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.g-track::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.g-track{scroll-behavior:auto}}
+.g-slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1;position:relative;margin:0;background:var(--white)}
+.g-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.g-slide.contain img{object-fit:contain;padding:6%}
+.g-slide.portrait img{object-position:50% 40%}
+.hs-copy{position:absolute;left:7cqw;top:7cqw;right:7cqw;display:grid;gap:.6cqw}
+.hs-copy .l1{font:400 9.6cqw/1 var(--f-display);color:var(--navy)}
+.hs-copy .l2{font:400 9.6cqw/1 var(--f-display);color:var(--peri-ink)}
+.hs-copy .l3{font:italic 700 8.4cqw/1.05 "Playfair Display",Georgia,serif;color:var(--navy)}
+.hs-badge{position:absolute;right:5cqw;top:6cqw;background:var(--navy);color:var(--white);border-radius:999px;padding:1.6cqw 3cqw;font:600 2.6cqw/1 var(--f-body);display:none}
+.hs-shade{position:absolute;inset:auto 0 0 0;height:26%;background:linear-gradient(to bottom,rgba(11,16,41,0),rgba(11,16,41,.82) 62%)}
+.hs-stats{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2cqw}
+.hs-stats div{background:rgba(255,252,246,.1);border:1px solid rgba(255,252,246,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:3cqw;padding:2.4cqw 2.8cqw;color:var(--white);min-width:0}
+.hs-stats b{display:block;font:400 5.4cqw/1 var(--f-display);color:var(--gold)}
+.hs-stats small{display:block;font:500 2.7cqw/1.25 var(--f-body);color:var(--on-navy);margin-top:.8cqw}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(24,33,74,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
+.g-arrow:hover{background:rgba(24,33,74,.8)}
+.g-arrow svg{width:20px;height:20px}
+.g-arrow.prev{left:12px}.g-arrow.next{right:12px}
+.g-arrow:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.g-dots{position:absolute;left:0;right:0;bottom:-26px;display:flex;justify-content:center;gap:7px}
+.g-dots button{all:unset;cursor:pointer;width:7px;height:7px;border-radius:99px;background:rgba(24,33,74,.25);transition:width .2s,background .2s}
+.g-dots button[aria-current="true"]{width:22px;background:var(--navy)}
+.g-dots button:focus-visible{outline:2px solid var(--peri);outline-offset:3px}
+.g-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:12px}
+.g-thumbs button{all:unset;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:1;border:2px solid transparent;background:var(--paper)}
+.g-thumbs button[aria-current="true"]{border-color:var(--navy)}
+.g-thumbs button:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.g-thumbs img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.g-thumbs{display:none}.gallery{margin-bottom:34px}}
+@media (min-width:901px){.g-dots{display:none}}
+
+.p-info{display:grid;gap:18px;min-width:0;align-content:start;padding-top:clamp(0px,1vw,12px)}
+.p-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:600 14px/1.3 var(--f-body);color:var(--muted)}
+.p-kicker .waves-ico{width:28px;height:10px;flex:none}
+.p-title h1{font:400 clamp(48px,6.4vw,84px)/.92 var(--f-display);color:var(--navy);letter-spacing:-.01em}
+.p-title .sub{font:400 clamp(22px,2.6vw,32px)/1.1 var(--f-display);color:var(--peri-ink);margin-top:4px}
+.p-tag{font-size:clamp(18px,1.7vw,21px);line-height:1.4;color:var(--ink)}
+.p-tag b{font-weight:800}
+.p-price{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.p-price .now{font:400 40px/1 var(--f-display);color:var(--navy);font-variant-numeric:tabular-nums}
+.p-price .unit{font:500 12px/1.3 var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;border-radius:12px;padding:9px 14px;font:600 15px/1 var(--f-body);border:1.5px solid var(--line);color:var(--ink);background:var(--white)}
+.pill.gold{background:var(--gold-soft);border-color:#B99A5B;color:var(--ink)}
+.opt{display:grid;gap:10px}
+.opt .opt-lbl{display:flex;justify-content:space-between;gap:10px;font:700 14px/1.2 var(--f-body);color:var(--navy)}
+.opt .opt-lbl span{font:500 13px/1.2 var(--f-body);color:var(--muted)}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;display:grid;gap:4px;background:var(--white);transition:border-color .15s,background .15s}
+.choices button b{font:400 20px/1 var(--f-display);color:var(--navy)}
+.choices button small{font:500 12.5px/1.2 var(--f-body);color:var(--muted)}
+.choices button:hover{border-color:var(--peri-ink)}
+.choices button[aria-pressed="true"]{border:2px solid var(--navy);background:var(--paper)}
+.choices button:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.p-ctas{display:grid;gap:10px}
+.p-ctas .btn{width:100%}
+.p-note{font-size:13.5px;color:var(--muted);text-align:center}
+.trust{list-style:none;margin:0;padding:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px solid var(--line)}
+.trust li{display:grid;justify-items:center;text-align:center;gap:6px;font:600 13px/1.25 var(--f-body);color:var(--ink)}
+.trust svg{width:26px;height:26px;color:var(--peri-ink)}
+.p-desc{font-size:17px;line-height:1.55;color:var(--ink)}
+.p-desc b{font-weight:800}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 2px;font:700 15px/1.2 var(--f-body);color:var(--navy)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:400 22px/1 var(--f-body);color:var(--peri-ink)}
+.acc[open] summary::after{content:"–"}
+.acc summary:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.acc div{padding:0 2px 16px;color:var(--muted);font-size:15px;display:grid;gap:6px}
 
 /* Section scaffolding */
 section{scroll-margin-top:70px}
@@ -333,46 +419,98 @@ footer img{height:18px;width:auto}
   <p>Paravientos para playas uruguayas</p>
 </div>
 
+<div class="marquee" role="region" aria-label="Novedades"><div class="marquee-track"><span>Tu logo impreso en el paraviento</span><span>Paravientos de 2, 3 y 4 metros</span><span>Venta mayorista y minorista</span><span>Para hoteles, paradores y tiendas de playa</span><span>Cotizá por WhatsApp: +598 91 476 449</span><span>Punta del Este, Uruguay</span><span aria-hidden="true">Tu logo impreso en el paraviento</span><span aria-hidden="true">Paravientos de 2, 3 y 4 metros</span><span aria-hidden="true">Venta mayorista y minorista</span><span aria-hidden="true">Para hoteles, paradores y tiendas de playa</span><span aria-hidden="true">Cotizá por WhatsApp: +598 91 476 449</span><span aria-hidden="true">Punta del Este, Uruguay</span></div></div>
+
 <header class="top">
   <div class="wrap">
+    <details class="menu"><summary aria-label="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+      <nav class="panel-nav" aria-label="Secciones"><a href="#simulador">Probá tu logo</a><a href="#tamanos">Tamaños y precios</a><a href="#empresas">Empresas</a><a href="#modos">Modos de uso</a><a href="#antes-despues">Antes y después</a><a href="#galeria">Fotos</a><a href="#contacto">Contacto</a></nav>
+    </details>
+    <nav aria-label="Secciones"><a href="#simulador">Probá tu logo</a><a href="#tamanos">Tamaños y precios</a><a href="#empresas">Empresas</a><a href="#modos">Modos de uso</a></nav>
     <a class="brand" href="#inicio" aria-label="Aeroblock, inicio"><img src="assets/logo-navy.png" alt="Aeroblock"></a>
-    <nav aria-label="Secciones">
-      <a href="#simulador">Probá tu logo</a>
-      <a href="#antes-despues">Antes y después</a>
-      <a href="#empresas">Empresas</a>
-      <a href="#tamanos">Tamaños y precios</a>
-      <a href="#modos">Modos de uso</a>
-      <a href="#galeria">Fotos</a>
-    </nav>
-    <a class="btn wa small" href="https://wa.me/59891476449" data-wa="Hola Aeroblock 👋 Quiero cotizar paravientos." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.75 2.5 2.5 6.5 2.5 11.5c0 2.2.85 4.2 2.25 5.75L4 21.5l4.6-1.6c1.05.4 2.2.6 3.4.6 5.25 0 9.5-4 9.5-9S17.25 2.5 12 2.5Z" fill="currentColor"/><circle cx="8" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="12" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="16" cy="11.5" r="1.3" fill="var(--wa-dot)"/></svg><span class="wa-label">Cotizar por WhatsApp</span></a>
+    <div class="right">
+      <a class="btn wa small" href="https://wa.me/59891476449" data-wa="Hola Aeroblock 👋 Quiero cotizar paravientos." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.75 2.5 2.5 6.5 2.5 11.5c0 2.2.85 4.2 2.25 5.75L4 21.5l4.6-1.6c1.05.4 2.2.6 3.4.6 5.25 0 9.5-4 9.5-9S17.25 2.5 12 2.5Z" fill="currentColor"/><circle cx="8" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="12" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="16" cy="11.5" r="1.3" fill="var(--wa-dot)"/></svg><span class="wa-label">Cotizar por WhatsApp</span></a>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="hero" id="inicio">
+<section class="product" id="inicio" aria-label="Aeroblock">
   <div class="wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">Paraviento de playa · 2, 3 y 4 metros</p>
-      <div>
+    <div class="gallery" aria-roledescription="carrusel" aria-label="Fotos del Aeroblock">
+      <div class="g-main">
+        <div class="g-track" id="gTrack" tabindex="0">
+        <figure class="g-slide" id="g-s0">
+          <img src="assets/s-bw4.jpg" alt="Aeroblock de 4 metros a rayas negras y blancas armado en la arena frente al mar" width="1440" height="1440" fetchpriority="high">
+          <div class="hs-copy" aria-hidden="true"><span class="l1">Chau viento.</span><span class="l2">Hola playa.</span><span class="l3">con tu marca.</span></div>
+          <div class="hs-shade"></div>
+          <div class="hs-stats"><div><b>1 m</b><small>de alto</small></div><div><b>2·3·4 m</b><small>de largo</small></div><div><b>Tu logo</b><small>impreso</small></div></div>
+        </figure>
+        <figure class="g-slide " id="g-s1"><img src="assets/s-red2.jpg" alt="Aeroblock de 2 metros rojo y blanco en la playa" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s2"><img src="assets/g-grey4.jpg" alt="Aeroblock de 4 metros gris y blanco entre los médanos" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s3"><img src="assets/s-grey2.jpg" alt="Aeroblock de 2 metros gris y blanco visto de costado" loading="lazy"></figure>
+        <figure class="g-slide portrait" id="g-s4"><img src="assets/g-familiar.jpg" alt="Aeroblock familiar de 4 metros a rayas beige" loading="lazy"></figure>
+        <figure class="g-slide contain" id="g-s5"><img src="assets/g-packed-bw.jpg" alt="Aeroblock enrollado en su bolso con correa y las estacas de madera" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s6"><img src="assets/g-detail.jpg" alt="Detalle de las costuras y el faldón negro enterrado en la arena" loading="lazy"></figure>
+        <figure class="g-slide contain" id="g-s7"><img src="assets/g-saca.jpg" alt="Combo con saca-arena para clavar las estacas" loading="lazy"></figure>
+        </div>
+        <button class="g-arrow prev" type="button" id="gPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="g-arrow next" type="button" id="gNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="g-dots" id="gDots"><button type="button" data-go="0" aria-label="Foto 1"></button><button type="button" data-go="1" aria-label="Foto 2"></button><button type="button" data-go="2" aria-label="Foto 3"></button><button type="button" data-go="3" aria-label="Foto 4"></button><button type="button" data-go="4" aria-label="Foto 5"></button><button type="button" data-go="5" aria-label="Foto 6"></button><button type="button" data-go="6" aria-label="Foto 7"></button><button type="button" data-go="7" aria-label="Foto 8"></button></div>
+      <div class="g-thumbs" id="gThumbs"><button type="button" data-go="0" aria-label="Ver foto 1"><img src="assets/s-bw4.jpg" alt="" loading="lazy"></button><button type="button" data-go="1" aria-label="Ver foto 2"><img src="assets/s-red2.jpg" alt="" loading="lazy"></button><button type="button" data-go="2" aria-label="Ver foto 3"><img src="assets/g-grey4.jpg" alt="" loading="lazy"></button><button type="button" data-go="3" aria-label="Ver foto 4"><img src="assets/s-grey2.jpg" alt="" loading="lazy"></button><button type="button" data-go="4" aria-label="Ver foto 5"><img src="assets/g-familiar.jpg" alt="" loading="lazy"></button><button type="button" data-go="5" aria-label="Ver foto 6"><img src="assets/g-packed-bw.jpg" alt="" loading="lazy"></button><button type="button" data-go="6" aria-label="Ver foto 7"><img src="assets/g-detail.jpg" alt="" loading="lazy"></button><button type="button" data-go="7" aria-label="Ver foto 8"><img src="assets/g-saca.jpg" alt="" loading="lazy"></button></div>
+    </div>
+
+    <div class="p-info">
+      <p class="p-kicker"><svg class="waves-ico" viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5c3-4 6-4 9 0s6 4 9 0 6-4 8-2" fill="none" stroke="var(--peri-ink)" stroke-width="2" stroke-linecap="round"/></svg>Paraviento de playa · Mayorista y minorista</p>
+      <div class="p-title">
         <h1>Aeroblock</h1>
         <p class="sub">para vientos de playa</p>
       </div>
-      <p class="lead">Un paraviento práctico y resistente que se arma en segundos. Para hoteles, paradores y tiendas de playa que quieren darle a sus clientes un lugar sin viento, con su marca impresa a la vista de toda la costa.</p>
-      <div class="ctas">
-        <a class="btn wa big" href="https://wa.me/59891476449" data-wa="Hola Aeroblock 👋 Quiero cotizar paravientos para mi negocio." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.75 2.5 2.5 6.5 2.5 11.5c0 2.2.85 4.2 2.25 5.75L4 21.5l4.6-1.6c1.05.4 2.2.6 3.4.6 5.25 0 9.5-4 9.5-9S17.25 2.5 12 2.5Z" fill="currentColor"/><circle cx="8" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="12" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="16" cy="11.5" r="1.3" fill="var(--wa-dot)"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn" href="#simulador">Probá tu logo en el Aeroblock</a>
-        <a class="btn ghost" href="#tamanos">Ver tamaños y precios</a>
+      <p class="p-tag">Bloquea el viento, te da privacidad y <b>lo armás en segundos.</b> Con tu marca impresa, a la vista de toda la costa.</p>
+      <div class="p-price">
+        <span class="now" id="pPrice">$ 3.839</span><span class="unit" id="pUnit">UYU · 4 × 1 m</span>
       </div>
-      <ul class="facts" aria-label="Datos del producto">
-        <li>1 m de alto</li><li>2 · 3 · 4 m de largo</li><li>Estacas de madera</li><li>Bolso con correa</li><li>Mayorista y minorista</li>
+      <div class="p-price">
+        <span class="pill gold">Desde <b>&nbsp;$ 2.409</b></span><span class="pill">2, 3 o 4 metros</span>
+      </div>
+
+      <div class="opt">
+        <div class="opt-lbl">Largo <span id="pSizeNote">4 paños · 5 estacas</span></div>
+        <div class="choices" role="group" aria-label="Largo" id="pSizes">
+          <button type="button" data-size="2" aria-pressed="false"><b>2 m</b><small>$ 2.409</small></button>
+          <button type="button" data-size="3" aria-pressed="false"><b>3 m</b><small>Consultar</small></button>
+          <button type="button" data-size="4" aria-pressed="true"><b>4 m</b><small>$ 3.839</small></button>
+        </div>
+      </div>
+      <div class="opt">
+        <div class="opt-lbl">Es para</div>
+        <div class="choices two" role="group" aria-label="Es para" id="pFor">
+          <button type="button" data-for="biz" aria-pressed="true"><b style="font-size:17px">Mi negocio</b><small>con mi logo · mayorista</small></button>
+          <button type="button" data-for="me" aria-pressed="false"><b style="font-size:17px">Uso personal</b><small>tela de catálogo</small></button>
+        </div>
+      </div>
+
+      <div class="p-ctas">
+        <a class="btn wa big" id="pWa" href="https://wa.me/59891476449" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.75 2.5 2.5 6.5 2.5 11.5c0 2.2.85 4.2 2.25 5.75L4 21.5l4.6-1.6c1.05.4 2.2.6 3.4.6 5.25 0 9.5-4 9.5-9S17.25 2.5 12 2.5Z" fill="currentColor"/><circle cx="8" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="12" cy="11.5" r="1.3" fill="var(--wa-dot)"/><circle cx="16" cy="11.5" r="1.3" fill="var(--wa-dot)"/></svg><span id="pWaLabel">Cotizar 4 m con mi marca</span></a>
+        <a class="btn ghost" href="#simulador">Probá tu logo en el Aeroblock</a>
+        <p class="p-note" id="pNote">Empresas: precio mayorista según cantidad. Respondemos por WhatsApp.</p>
+      </div>
+
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v13l1 5 1-5V3M14 3v13l1 5 1-5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Estacas de madera incluidas</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 7c4 1 4 9 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Bolso con correa para llevarlo</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Faldón que se entierra</li>
       </ul>
-    </div>
-    <div class="hero-media">
-      <div class="hero-frame waves">
-        <img src="assets/s-bw4.jpg" alt="Aeroblock de 4 metros a rayas negras y blancas armado en la arena frente al mar" width="1440" height="1440">
+
+      <p class="p-desc">Toalla volándose. Arena en la cara. Mate imposible. <b>Si te suena familiar, necesitás Aeroblock:</b> un paraviento práctico y resistente, diseñado para bancarse el viento uruguayo.</p>
+
+      <div>
+        <details class="acc"><summary>Medidas</summary><div><p>1 metro de alto. Paños de 1 metro: 2, 3 o 4 paños según el largo.</p><p>2 m: 3 estacas · 3 m: 4 estacas · 4 m: 5 estacas.</p></div></details>
+        <details class="acc"><summary>Qué incluye</summary><div><p>Paños cosidos con bolsillos para las estacas, estacas de madera con punta, faldón negro inferior y bolso de transporte con correa.</p><p>Combo con saca-arena disponible.</p></div></details>
+        <details class="acc"><summary>Para empresas</summary><div><p>Imprimimos tu logo arriba y una frase abajo, en cada paño o uno grande. Venta mayorista por volumen y alquiler por temporada a coordinar.</p></div></details>
+        <details class="acc"><summary>Dónde estamos</summary><div><p>Punta del Este, Av. Martiniano Chiossi y 20100.</p><p>WhatsApp +598 91 476 449 · Instagram @aeroblock.uy</p></div></details>
       </div>
-      <div class="price-tag"><small>Desde</small><b>$ 2.409</b></div>
-      <p class="cap">Aeroblock 4 × 1 m · Punta del Este, Av. Martiniano Chiossi y 20100</p>
     </div>
   </div>
 </section>
@@ -664,7 +802,7 @@ footer img{height:18px;width:auto}
   const hide=()=>s.classList.add('gone');
   s.addEventListener('click',hide);
   s.addEventListener('animationend',e=>{if(e.animationName==='splashOut')hide()});
-  setTimeout(hide,3200);
+  setTimeout(hide,1800);
 })();
 
 /* ---------- Static content ---------- */
@@ -1071,6 +1209,47 @@ $('waSim').addEventListener('click',()=>{
   $('waSim').href=waURL(lines.join('\n'));
 });
 $('waSim').href=waURL('Hola Aeroblock 👋 Probé el simulador y quiero cotizar paravientos con mi marca.');
+
+/* Primera vista: galería y opciones */
+(function(){
+  const track=document.getElementById('gTrack');
+  const slides=[...track.children];
+  const dots=[...document.querySelectorAll('#gDots button')];
+  const thumbs=[...document.querySelectorAll('#gThumbs button')];
+  let cur=0;
+  const go=n=>{n=(n+slides.length)%slides.length;track.scrollTo({left:n*track.clientWidth})};
+  const mark=n=>{cur=n;dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===n)));thumbs.forEach((t,i)=>t.setAttribute('aria-current',String(i===n)))};
+  let raf=0;
+  track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>mark(Math.round(track.scrollLeft/Math.max(1,track.clientWidth))))});
+  document.getElementById('gPrev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('gNext').addEventListener('click',()=>go(cur+1));
+  [...dots,...thumbs].forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  window.addEventListener('resize',()=>track.scrollTo({left:cur*track.clientWidth,behavior:'instant'}));
+  mark(0);
+
+  const SZ={2:{price:'$ 2.409',note:'2 paños · 3 estacas',slide:1},3:{price:'Consultar',note:'3 paños · 4 estacas',slide:null},4:{price:'$ 3.839',note:'4 paños · 5 estacas',slide:0}};
+  const st={size:4,who:'biz'};
+  const $$=id=>document.getElementById(id);
+  function paint(){
+    const z=SZ[st.size];
+    $$('pPrice').textContent=z.price;
+    $$('pUnit').textContent=(z.price==='Consultar'?'precio a confirmar':'UYU')+' · '+st.size+' × 1 m';
+    $$('pSizeNote').textContent=z.note;
+    document.querySelectorAll('#pSizes button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.size===st.size)));
+    document.querySelectorAll('#pFor button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.for===st.who)));
+    const biz=st.who==='biz';
+    $$('pWaLabel').textContent=biz?('Cotizar '+st.size+' m con mi marca'):('Comprar '+st.size+' m por WhatsApp');
+    $$('pNote').textContent=biz?'Empresas: precio mayorista según cantidad. Respondemos por WhatsApp.':'Precio minorista en pesos uruguayos. Respondemos por WhatsApp.';
+    const msg=biz?('Hola Aeroblock 👋 Quiero cotizar Aeroblock de '+st.size+' × 1 m con mi marca para mi negocio.\nCantidad aproximada: '):('Hola Aeroblock 👋 Quiero comprar un Aeroblock de '+st.size+' × 1 m.');
+    $$('pWa').href='https://wa.me/59891476449?text='+encodeURIComponent(msg);
+  }
+  $$('pSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.size=+b.dataset.size;paint();const s=SZ[st.size].slide;if(s!==null)go(s)});
+  $$('pFor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.who=b.dataset.for;paint()});
+  paint();
+  const fl=document.querySelector('.wa-float');
+  if(fl&&'IntersectionObserver' in window){new IntersectionObserver(es=>fl.classList.toggle('quiet',es[0].isIntersecting)).observe($$('pWa'))}
+})();
 
 /* boot */
 (async()=>{
