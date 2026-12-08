@@ -174,7 +174,7 @@ p{margin:0}
 .g-dots button{all:unset;cursor:pointer;width:7px;height:7px;border-radius:99px;background:rgba(24,33,74,.25);transition:width .2s,background .2s}
 .g-dots button[aria-current="true"]{width:22px;background:var(--navy)}
 .g-dots button:focus-visible{outline:2px solid var(--peri);outline-offset:3px}
-.g-thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.g-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
 .g-thumbs button{all:unset;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:1;border:2px solid transparent;background:var(--paper)}
 .g-thumbs button[aria-current="true"]{border-color:var(--navy)}
 .g-thumbs button:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
@@ -446,18 +446,21 @@ footer img{height:18px;width:auto}
           <div class="hs-shade"></div>
           <div class="hs-stats"><div><b>1 mt</b><small>de alto</small></div><div><b>2·3·4 mt</b><small>de largo</small></div><div><b>Tu logo</b><small>impreso</small></div></div>
         </figure>
-        <figure class="g-slide " id="g-s1"><img src="assets/s-red2.jpg" alt="Aeroblock de 2 metros rojo y blanco en la playa" loading="lazy"></figure>
-        <figure class="g-slide " id="g-s2"><img src="assets/g-grey4.jpg" alt="Aeroblock de 4 metros gris y blanco entre los médanos" loading="lazy"></figure>
-        <figure class="g-slide " id="g-s3"><img src="assets/s-grey2.jpg" alt="Aeroblock de 2 metros gris y blanco visto de costado" loading="lazy"></figure>
-        <figure class="g-slide portrait" id="g-s4"><img src="assets/g-familiar.jpg" alt="Aeroblock familiar de 4 metros a rayas beige" loading="lazy"></figure>
-        <figure class="g-slide contain" id="g-s5"><img src="assets/g-packed-bw.jpg" alt="Aeroblock enrollado con su correa y las estacas de madera" loading="lazy"></figure>
-        <figure class="g-slide " id="g-s6"><img src="assets/g-detail.jpg" alt="Detalle de las costuras y el faldón negro enterrado en la arena" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s1"><img src="assets/s3-navy.jpg" alt="Aeroblock de 3 metros azul y blanco en la playa, con sombrilla y reposera atrás" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s2"><img src="assets/s-red2.jpg" alt="Aeroblock de 2 metros rojo y blanco en la playa" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s3"><img src="assets/s3-red.jpg" alt="Aeroblock de 3 metros rojo y blanco con el mar de fondo" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s4"><img src="assets/g-grey4.jpg" alt="Aeroblock de 4 metros gris y blanco entre los médanos" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s5"><img src="assets/s3-bw.jpg" alt="Aeroblock de 3 metros negro y blanco al atardecer" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s6"><img src="assets/s-grey2.jpg" alt="Aeroblock de 2 metros gris y blanco visto de costado" loading="lazy"></figure>
+        <figure class="g-slide portrait" id="g-s7"><img src="assets/g-familiar.jpg" alt="Aeroblock familiar de 4 metros a rayas beige" loading="lazy"></figure>
+        <figure class="g-slide contain" id="g-s8"><img src="assets/g-packed-bw.jpg" alt="Aeroblock enrollado con su correa y las estacas de madera" loading="lazy"></figure>
+        <figure class="g-slide " id="g-s9"><img src="assets/g-detail.jpg" alt="Detalle de las costuras y el faldón negro enterrado en la arena" loading="lazy"></figure>
         </div>
         <button class="g-arrow prev" type="button" id="gPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="g-arrow next" type="button" id="gNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <div class="g-dots" id="gDots"><button type="button" data-go="0" aria-label="Foto 1"></button><button type="button" data-go="1" aria-label="Foto 2"></button><button type="button" data-go="2" aria-label="Foto 3"></button><button type="button" data-go="3" aria-label="Foto 4"></button><button type="button" data-go="4" aria-label="Foto 5"></button><button type="button" data-go="5" aria-label="Foto 6"></button><button type="button" data-go="6" aria-label="Foto 7"></button></div>
-      <div class="g-thumbs" id="gThumbs"><button type="button" data-go="0" aria-label="Ver foto 1"><img src="assets/s-bw4.jpg" alt="" loading="lazy"></button><button type="button" data-go="1" aria-label="Ver foto 2"><img src="assets/s-red2.jpg" alt="" loading="lazy"></button><button type="button" data-go="2" aria-label="Ver foto 3"><img src="assets/g-grey4.jpg" alt="" loading="lazy"></button><button type="button" data-go="3" aria-label="Ver foto 4"><img src="assets/s-grey2.jpg" alt="" loading="lazy"></button><button type="button" data-go="4" aria-label="Ver foto 5"><img src="assets/g-familiar.jpg" alt="" loading="lazy"></button><button type="button" data-go="5" aria-label="Ver foto 6"><img src="assets/g-packed-bw.jpg" alt="" loading="lazy"></button><button type="button" data-go="6" aria-label="Ver foto 7"><img src="assets/g-detail.jpg" alt="" loading="lazy"></button></div>
+      <div class="g-dots" id="gDots"><button type="button" data-go="0" aria-label="Foto 1"></button><button type="button" data-go="1" aria-label="Foto 2"></button><button type="button" data-go="2" aria-label="Foto 3"></button><button type="button" data-go="3" aria-label="Foto 4"></button><button type="button" data-go="4" aria-label="Foto 5"></button><button type="button" data-go="5" aria-label="Foto 6"></button><button type="button" data-go="6" aria-label="Foto 7"></button><button type="button" data-go="7" aria-label="Foto 8"></button><button type="button" data-go="8" aria-label="Foto 9"></button><button type="button" data-go="9" aria-label="Foto 10"></button></div>
+      <div class="g-thumbs" id="gThumbs"><button type="button" data-go="0" aria-label="Ver foto 1"><img src="assets/s-bw4.jpg" alt="" loading="lazy"></button><button type="button" data-go="1" aria-label="Ver foto 2"><img src="assets/s3-navy.jpg" alt="" loading="lazy"></button><button type="button" data-go="2" aria-label="Ver foto 3"><img src="assets/s-red2.jpg" alt="" loading="lazy"></button><button type="button" data-go="3" aria-label="Ver foto 4"><img src="assets/s3-red.jpg" alt="" loading="lazy"></button><button type="button" data-go="4" aria-label="Ver foto 5"><img src="assets/g-grey4.jpg" alt="" loading="lazy"></button><button type="button" data-go="5" aria-label="Ver foto 6"><img src="assets/s3-bw.jpg" alt="" loading="lazy"></button><button type="button" data-go="6" aria-label="Ver foto 7"><img src="assets/s-grey2.jpg" alt="" loading="lazy"></button><button type="button" data-go="7" aria-label="Ver foto 8"><img src="assets/g-familiar.jpg" alt="" loading="lazy"></button><button type="button" data-go="8" aria-label="Ver foto 9"><img src="assets/g-packed-bw.jpg" alt="" loading="lazy"></button><button type="button" data-go="9" aria-label="Ver foto 10"><img src="assets/g-detail.jpg" alt="" loading="lazy"></button></div>
     </div>
 
     <div class="p-info">
@@ -532,8 +535,8 @@ footer img{height:18px;width:auto}
           </div>
           <div class="seg" role="group" aria-label="Foto" id="sceneSeg">
             <button type="button" data-scene="bw4" aria-pressed="true">4 mt · mar</button>
+            <button type="button" data-scene="s3" aria-pressed="false">3 mt · playa</button>
             <button type="button" data-scene="red2" aria-pressed="false">2 mt · frente</button>
-            <button type="button" data-scene="grey2" aria-pressed="false">2 mt · lateral</button>
           </div>
           <div class="seg" role="group" aria-label="Largo" id="sizeSeg" hidden>
             <button type="button" data-size="2" aria-pressed="false">2 × 1 mt</button>
@@ -853,15 +856,18 @@ const FABRICS=['Hojas azul','Rayas azul y crema','Rayas bordó','Líneas azul so
 document.getElementById('fabrics').innerHTML=FABRICS.map((n,i)=>`<figure><img src="assets/sw${i+1}.jpg" alt="Tela ${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
 
 const GALLERY=[
+  ['s3-navy.jpg','Aeroblock 3 mt azul y blanco'],
   ['g-grey4.jpg','Aeroblock 4 mt gris y blanco entre los médanos'],
   ['p-viento.jpg','Que el viento no te arruine la playa'],
   ['g-familiar.jpg','Familiar 4 mt, rayas beige'],
   ['s-red2.jpg','Aeroblock 2 mt rojo y blanco'],
   ['g-bwsand.jpg','Espacio protegido en la arena'],
+  ['s3-red.jpg','Aeroblock 3 mt rojo y blanco'],
   ['p-quees.jpg','¿Qué es Aeroblock?'],
   ['s-grey2.jpg','Aeroblock 2 mt gris y blanco'],
   ['g-packed-bw.jpg','Enrollado, con su correa para llevarlo'],
   ['p-modos.jpg','Modos de uso'],
+  ['s3-bw.jpg','Aeroblock 3 mt negro y blanco al atardecer'],
   ['g-detail.jpg','Costuras y faldón para enterrar'],
   ['s-bw4.jpg','Aeroblock 4 mt frente al mar'],
   ['g-packed-red.jpg','Rojo y blanco enrollado, con estacas',true],
@@ -889,9 +895,10 @@ const SCENES={
   red2:{src:'assets/s-red2.jpg',w:1000,h:1000,panels:[
     [[88,204],[445,188],[447,583],[114,528]],
     [[445,188],[916,172],[903,806],[447,583]]]},
-  grey2:{src:'assets/s-grey2.jpg',w:1000,h:1000,panels:[
-    [[112,80],[443,63],[450,505],[148,400]],
-    [[443,63],[855,42],[842,868],[450,505]]]},
+  s3:{src:'assets/s3-navy.jpg',w:1440,h:960,panels:[
+    [[145,290],[436,290],[436,562],[145,526]],
+    [[436,290],[866,286],[866,630],[436,562]],
+    [[866,286],[1322,283],[1322,736],[866,630]]]},
 };
 const FONTS={display:'"Righteous"',sans:'800 1px "Figtree"',serif:'italic 700 1px "Playfair Display"',script:'"Pacifico"'};
 function fontStr(key,px){
@@ -1192,7 +1199,7 @@ function wireWA(root=document){root.querySelectorAll('a[data-wa]').forEach(a=>{a
 wireWA();
 const FAB_NAMES=Object.fromEntries(FAB_COLORS.map(([h,n])=>[h.toLowerCase(),n]));
 $('waSim').addEventListener('click',()=>{
-  const sc=S.view==='photo'?({bw4:'4',red2:'2',grey2:'2'})[S.scene]:String(S.size);
+  const sc=S.view==='photo'?({bw4:'4',s3:'3',red2:'2'})[S.scene]:String(S.size);
   const tela=S.fmode==='solid'?('lisa, color '+(FAB_NAMES[String(S.fabric).toLowerCase()]||S.fabric).toLowerCase()):'sobre las rayas';
   const lines=['Hola Aeroblock 👋 Probé el simulador y quiero cotizar paravientos con mi marca.',
     'Tamaño que estaba mirando: '+sc+' × 1 mt',
@@ -1223,7 +1230,7 @@ $('waSim').href=waURL('Hola Aeroblock 👋 Probé el simulador y quiero cotizar 
   window.addEventListener('resize',()=>track.scrollTo({left:cur*track.clientWidth,behavior:'instant'}));
   mark(0);
 
-  const SZ={2:{price:'$ 2.190',note:'2 paños · 3 estacas',slide:1},3:{price:'$ 2.840',note:'3 paños · 4 estacas',slide:null},4:{price:'$ 3.490',note:'4 paños · 5 estacas',slide:0}};
+  const SZ={2:{price:'$ 2.190',note:'2 paños · 3 estacas',slide:2},3:{price:'$ 2.840',note:'3 paños · 4 estacas',slide:1},4:{price:'$ 3.490',note:'4 paños · 5 estacas',slide:0}};
   const st={size:4,who:'biz'};
   const $$=id=>document.getElementById(id);
   function paint(){
