@@ -155,16 +155,24 @@ p{margin:0}
 .g-slide img{width:100%;height:100%;object-fit:cover;display:block}
 .g-slide.contain img{object-fit:contain;padding:6%}
 .g-slide.portrait img{object-position:50% 40%}
-.hs-copy{position:absolute;left:7cqw;top:7cqw;right:7cqw;display:grid;gap:.6cqw}
-.hs-copy .l1{font:400 9.6cqw/1 var(--f-display);color:var(--navy)}
-.hs-copy .l2{font:400 9.6cqw/1 var(--f-display);color:var(--peri-ink)}
-.hs-copy .l3{font:italic 700 8.4cqw/1.05 "Playfair Display",Georgia,serif;color:var(--navy)}
-.hs-badge{position:absolute;right:5cqw;top:6cqw;background:var(--navy);color:var(--white);border-radius:999px;padding:1.6cqw 3cqw;font:600 2.6cqw/1 var(--f-body);display:none}
+.hs-over{position:absolute;inset:0;pointer-events:none;z-index:1}
+.hs-top{position:absolute;inset:0 0 auto 0;height:52%;background:linear-gradient(to bottom,rgba(11,16,41,.62),rgba(11,16,41,.28) 55%,rgba(11,16,41,0));transition:opacity .35s ease}
+.hs-over.light .hs-top{opacity:0}
+.hs-copy{position:absolute;left:7cqw;top:7cqw;right:7cqw;display:grid;gap:.6cqw;transition:opacity .28s ease,transform .28s ease}
+.hs-copy .l1{font:400 9.6cqw/1 var(--f-display);color:var(--white);text-shadow:0 2px 18px rgba(11,16,41,.35)}
+.hs-copy .l2{font:400 9.6cqw/1 var(--f-display);color:var(--gold);text-shadow:0 2px 18px rgba(11,16,41,.35)}
+.hs-copy .l3{font:italic 700 6.4cqw/1.1 "Playfair Display",Georgia,serif;color:var(--white);text-shadow:0 2px 14px rgba(11,16,41,.4)}
+.hs-over.light .l1,.hs-over.light .l3{color:var(--navy);text-shadow:none}
+.hs-over.light .l2{color:var(--peri-ink);text-shadow:none}
 .hs-shade{position:absolute;inset:auto 0 0 0;height:26%;background:linear-gradient(to bottom,rgba(11,16,41,0),rgba(11,16,41,.82) 62%)}
-.hs-stats{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2cqw}
+.hs-stats{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2cqw;transition:opacity .28s ease,transform .28s ease}
 .hs-stats div{background:rgba(255,252,246,.1);border:1px solid rgba(255,252,246,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:3cqw;padding:2.4cqw 2.8cqw;color:var(--white);min-width:0}
-.hs-stats b{display:block;font:400 5.4cqw/1 var(--f-display);color:var(--gold)}
+.hs-stats b{display:block;font:400 4.6cqw/1 var(--f-display);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs-stats small{display:block;font:500 2.7cqw/1.25 var(--f-body);color:var(--on-navy);margin-top:.8cqw}
+.hs-over.swap .hs-copy{opacity:0;transform:translateY(-1.5cqw)}
+.hs-over.swap .hs-stats{opacity:0;transform:translateY(1.5cqw)}
+@media (prefers-reduced-motion:reduce){.hs-copy,.hs-stats{transition:opacity .2s}.hs-over.swap .hs-copy,.hs-over.swap .hs-stats{transform:none}}
+.g-arrow{z-index:2}
 .g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(24,33,74,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
 .g-arrow:hover{background:rgba(24,33,74,.8)}
 .g-arrow svg{width:20px;height:20px}
@@ -442,9 +450,6 @@ footer img{height:18px;width:auto}
         <div class="g-track" id="gTrack" tabindex="0">
         <figure class="g-slide" id="g-s0">
           <img src="assets/s-bw4.jpg" alt="Aeroblock de 4 metros a rayas negras y blancas armado en la arena frente al mar" width="1440" height="1440" fetchpriority="high">
-          <div class="hs-copy" aria-hidden="true"><span class="l1">Chau viento.</span><span class="l2">Hola playa.</span><span class="l3">con tu marca.</span></div>
-          <div class="hs-shade"></div>
-          <div class="hs-stats"><div><b>1 mt</b><small>de alto</small></div><div><b>2·3·4 mt</b><small>de largo</small></div><div><b>Tu logo</b><small>impreso</small></div></div>
         </figure>
         <figure class="g-slide " id="g-s1"><img src="assets/s3-navy.jpg" alt="Aeroblock de 3 metros azul y blanco en la playa, con sombrilla y reposera atrás" loading="lazy"></figure>
         <figure class="g-slide " id="g-s2"><img src="assets/s-red2.jpg" alt="Aeroblock de 2 metros rojo y blanco en la playa" loading="lazy"></figure>
@@ -455,6 +460,12 @@ footer img{height:18px;width:auto}
         <figure class="g-slide portrait" id="g-s7"><img src="assets/g-familiar.jpg" alt="Aeroblock familiar de 4 metros a rayas beige" loading="lazy"></figure>
         <figure class="g-slide contain" id="g-s8"><img src="assets/g-packed-bw.jpg" alt="Aeroblock enrollado con su correa y las estacas de madera" loading="lazy"></figure>
         <figure class="g-slide " id="g-s9"><img src="assets/g-detail.jpg" alt="Detalle de las costuras y el faldón negro enterrado en la arena" loading="lazy"></figure>
+        </div>
+        <div class="hs-over light" id="hsOver">
+          <div class="hs-top"></div>
+          <p class="hs-copy" id="hsCopy"><span class="l1">Chau viento.</span><span class="l2">Hola playa.</span><span class="l3">con tu marca.</span></p>
+          <div class="hs-shade"></div>
+          <div class="hs-stats" id="hsStats"><div><b>1 mt</b><small>de alto</small></div><div><b>2·3·4 mt</b><small>de largo</small></div><div><b>Tu logo</b><small>impreso</small></div></div>
         </div>
         <button class="g-arrow prev" type="button" id="gPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="g-arrow next" type="button" id="gNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1220,7 +1231,33 @@ $('waSim').href=waURL('Hola Aeroblock 👋 Probé el simulador y quiero cotizar 
   const thumbs=[...document.querySelectorAll('#gThumbs button')];
   let cur=0;
   const go=n=>{n=(n+slides.length)%slides.length;track.scrollTo({left:n*track.clientWidth})};
-  const mark=n=>{cur=n;dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===n)));thumbs.forEach((t,i)=>t.setAttribute('aria-current',String(i===n)))};
+  // Un eslogan y tres datos por foto (mismo orden que las fotos del carrusel)
+  const SLOGANS=[
+    {t:'light',l:['Chau viento.','Hola playa.','con tu marca.'],s:[['1 mt','de alto'],['2·3·4 mt','de largo'],['Tu logo','impreso']]},
+    {t:'dark',l:['Playa sin','excusas.','llegás, lo armás y listo.'],s:[['3 mt','de largo'],['$ 2.840','UYU'],['3 paños','4 estacas']]},
+    {t:'dark',l:['Toalla quieta.','Mate posible.','y la arena en su lugar.'],s:[['2 mt','de largo'],['$ 2.190','UYU'],['2 paños','3 estacas']]},
+    {t:'dark',l:['Tu marca,','frente al mar.','a la vista de toda la costa.'],s:[['Tu logo','impreso'],['3 mt','$ 2.840'],['Empresas','precio por volumen']]},
+    {t:'dark',l:['Se banca','el viento.','vos te quedás.'],s:[['4 mt','de largo'],['$ 3.490','UYU'],['4 paños','5 estacas']]},
+    {t:'dark',l:['Hasta que','baje el sol.','sin arena en la cara.'],s:[['3 mt','de largo'],['$ 2.840','UYU'],['1 mt','de alto']]},
+    {t:'dark',l:['Para hoteles','y paradores.','un servicio que se nota.'],s:[['2·3·4 mt','de largo'],['Tu logo','impreso'],['Alquiler','por temporada']]},
+    {t:'dark',l:['Lugar para','toda la familia.','sombrilla, reposeras y mate.'],s:[['4 mt','de largo'],['$ 3.490','UYU'],['4 paños','5 estacas']]},
+    {t:'light',l:['Lo enrollás','y te lo llevás.','colgando de la mano.'],s:[['Correa','para llevarlo'],['Estacas','de madera'],['Liviano','se lleva en la mano']]},
+    {t:'dark',l:['Hecho para','el viento.','faldón que se entierra.'],s:[['Faldón','se entierra'],['1 mt','de alto'],['Empresas','y particulares']]},
+  ];
+  const over=document.getElementById('hsOver'),copy=document.getElementById('hsCopy'),stats=document.getElementById('hsStats');
+  let shown=0,swapT=0;
+  function setOverlay(n){
+    const d=SLOGANS[n]||SLOGANS[0];
+    if(n===shown)return; shown=n;
+    clearTimeout(swapT); over.classList.add('swap');
+    swapT=setTimeout(()=>{
+      over.classList.toggle('light',d.t==='light');
+      const sp=copy.querySelectorAll('span'); d.l.forEach((t,i)=>{sp[i].textContent=t});
+      [...stats.children].forEach((box,i)=>{box.querySelector('b').textContent=d.s[i][0];box.querySelector('small').textContent=d.s[i][1]});
+      over.classList.remove('swap');
+    },matchMedia('(prefers-reduced-motion: reduce)').matches?0:230);
+  }
+  const mark=n=>{cur=n;dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===n)));thumbs.forEach((t,i)=>t.setAttribute('aria-current',String(i===n)));setOverlay(n)};
   let raf=0;
   track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>mark(Math.round(track.scrollLeft/Math.max(1,track.clientWidth))))});
   document.getElementById('gPrev').addEventListener('click',()=>go(cur-1));
