@@ -174,7 +174,7 @@ p{margin:0}
 .g-dots button{all:unset;cursor:pointer;width:7px;height:7px;border-radius:99px;background:rgba(24,33,74,.25);transition:width .2s,background .2s}
 .g-dots button[aria-current="true"]{width:22px;background:var(--navy)}
 .g-dots button:focus-visible{outline:2px solid var(--peri);outline-offset:3px}
-.g-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:12px}
+.g-thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
 .g-thumbs button{all:unset;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:1;border:2px solid transparent;background:var(--paper)}
 .g-thumbs button[aria-current="true"]{border-color:var(--navy)}
 .g-thumbs button:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
@@ -452,13 +452,12 @@ footer img{height:18px;width:auto}
         <figure class="g-slide portrait" id="g-s4"><img src="assets/g-familiar.jpg" alt="Aeroblock familiar de 4 metros a rayas beige" loading="lazy"></figure>
         <figure class="g-slide contain" id="g-s5"><img src="assets/g-packed-bw.jpg" alt="Aeroblock enrollado en su bolso con correa y las estacas de madera" loading="lazy"></figure>
         <figure class="g-slide " id="g-s6"><img src="assets/g-detail.jpg" alt="Detalle de las costuras y el faldón negro enterrado en la arena" loading="lazy"></figure>
-        <figure class="g-slide contain" id="g-s7"><img src="assets/g-saca.jpg" alt="Combo con saca-arena para clavar las estacas" loading="lazy"></figure>
         </div>
         <button class="g-arrow prev" type="button" id="gPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="g-arrow next" type="button" id="gNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <div class="g-dots" id="gDots"><button type="button" data-go="0" aria-label="Foto 1"></button><button type="button" data-go="1" aria-label="Foto 2"></button><button type="button" data-go="2" aria-label="Foto 3"></button><button type="button" data-go="3" aria-label="Foto 4"></button><button type="button" data-go="4" aria-label="Foto 5"></button><button type="button" data-go="5" aria-label="Foto 6"></button><button type="button" data-go="6" aria-label="Foto 7"></button><button type="button" data-go="7" aria-label="Foto 8"></button></div>
-      <div class="g-thumbs" id="gThumbs"><button type="button" data-go="0" aria-label="Ver foto 1"><img src="assets/s-bw4.jpg" alt="" loading="lazy"></button><button type="button" data-go="1" aria-label="Ver foto 2"><img src="assets/s-red2.jpg" alt="" loading="lazy"></button><button type="button" data-go="2" aria-label="Ver foto 3"><img src="assets/g-grey4.jpg" alt="" loading="lazy"></button><button type="button" data-go="3" aria-label="Ver foto 4"><img src="assets/s-grey2.jpg" alt="" loading="lazy"></button><button type="button" data-go="4" aria-label="Ver foto 5"><img src="assets/g-familiar.jpg" alt="" loading="lazy"></button><button type="button" data-go="5" aria-label="Ver foto 6"><img src="assets/g-packed-bw.jpg" alt="" loading="lazy"></button><button type="button" data-go="6" aria-label="Ver foto 7"><img src="assets/g-detail.jpg" alt="" loading="lazy"></button><button type="button" data-go="7" aria-label="Ver foto 8"><img src="assets/g-saca.jpg" alt="" loading="lazy"></button></div>
+      <div class="g-dots" id="gDots"><button type="button" data-go="0" aria-label="Foto 1"></button><button type="button" data-go="1" aria-label="Foto 2"></button><button type="button" data-go="2" aria-label="Foto 3"></button><button type="button" data-go="3" aria-label="Foto 4"></button><button type="button" data-go="4" aria-label="Foto 5"></button><button type="button" data-go="5" aria-label="Foto 6"></button><button type="button" data-go="6" aria-label="Foto 7"></button></div>
+      <div class="g-thumbs" id="gThumbs"><button type="button" data-go="0" aria-label="Ver foto 1"><img src="assets/s-bw4.jpg" alt="" loading="lazy"></button><button type="button" data-go="1" aria-label="Ver foto 2"><img src="assets/s-red2.jpg" alt="" loading="lazy"></button><button type="button" data-go="2" aria-label="Ver foto 3"><img src="assets/g-grey4.jpg" alt="" loading="lazy"></button><button type="button" data-go="3" aria-label="Ver foto 4"><img src="assets/s-grey2.jpg" alt="" loading="lazy"></button><button type="button" data-go="4" aria-label="Ver foto 5"><img src="assets/g-familiar.jpg" alt="" loading="lazy"></button><button type="button" data-go="5" aria-label="Ver foto 6"><img src="assets/g-packed-bw.jpg" alt="" loading="lazy"></button><button type="button" data-go="6" aria-label="Ver foto 7"><img src="assets/g-detail.jpg" alt="" loading="lazy"></button></div>
     </div>
 
     <div class="p-info">
@@ -507,7 +506,7 @@ footer img{height:18px;width:auto}
 
       <div>
         <details class="acc"><summary>Medidas</summary><div><p>1 metro de alto. Paños de 1 metro: 2, 3 o 4 paños según el largo.</p><p>2 mt: 3 estacas · 3 mt: 4 estacas · 4 mt: 5 estacas.</p></div></details>
-        <details class="acc"><summary>Qué incluye</summary><div><p>Paños cosidos con bolsillos para las estacas, estacas de madera con punta, faldón negro inferior y bolso de transporte con correa.</p><p>Combo con saca-arena disponible.</p></div></details>
+        <details class="acc"><summary>Qué incluye</summary><div><p>Paños cosidos con bolsillos para las estacas, estacas de madera con punta, faldón negro inferior y bolso de transporte con correa.</p></div></details>
         <details class="acc"><summary>Para empresas</summary><div><p>Imprimimos tu logo arriba y una frase abajo, en cada paño o uno grande. Venta mayorista por volumen y alquiler por temporada a coordinar.</p></div></details>
         <details class="acc"><summary>Dónde estamos</summary><div><p>Punta del Este, Av. Martiniano Chiossi y 20100.</p><p>WhatsApp +598 91 476 449 · Instagram @aeroblock.uy</p></div></details>
       </div>
@@ -721,7 +720,6 @@ footer img{height:18px;width:auto}
           <li><span><b>Estacas de madera con punta</b> que se clavan en la arena.</span></li>
           <li><span><b>Faldón negro inferior</b> que se entierra para que el viento no pase por abajo.</span></li>
           <li><span><b>Bolso de transporte con correa</b>: se enrolla y entra todo junto.</span></li>
-          <li><span><b>Combo con saca-arena</b> disponible, para clavar las estacas sin esfuerzo.</span></li>
         </ul>
       </div>
     </div>
@@ -869,7 +867,6 @@ const GALLERY=[
   ['g-detail.jpg','Costuras y faldón para enterrar'],
   ['s-bw4.jpg','Aeroblock 4 mt frente al mar'],
   ['g-packed-red.jpg','Bolso rojo y blanco con estacas',true],
-  ['g-saca.jpg','Combo con saca-arena'],
 ];
 const gal=document.getElementById('gal');
 gal.innerHTML=GALLERY.map(([f,c,n])=>`<button type="button" class="${n?'narrow':''}" data-src="assets/${f}" data-cap="${c}"><img src="assets/${f}" alt="${c}" loading="lazy"></button>`).join('');
